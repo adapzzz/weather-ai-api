@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: weather-api
+    env: python
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+# Set these environment variables in the Render dashboard:
+# - OPENWEATHER_API_KEY
+# - GEMINI_API_KEY
