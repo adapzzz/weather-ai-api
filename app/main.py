@@ -235,9 +235,9 @@ def _heuristic_recommendation(
     },
 )
 async def get_weather(
-    city: Annotated[str, Query(..., description="Swiss city name")],
-    days: Annotated[int, Query(0, description="Days ahead (0-7)")] = 0,
-    ai: Annotated[str, Query("off", description="Enable AI recommendation (on/off)")] = "off",
+    city: Annotated[str, Query(description="Swiss city name")],
+    days: Annotated[int, Query(description="Days ahead (0-7)")] = 0,
+    ai: Annotated[str, Query(description="Enable AI recommendation (on/off)")] = "off",
 ) -> WeatherResponse | JSONResponse:
     city_clean = city.strip()
 
